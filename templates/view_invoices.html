@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View / Search Invoices - FGA Engineering</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="dashboard-bg">
+
+{% include "sidebar.html" %}
+
+<div class="content-area">
+
+    <h1 class="dash-title">View / Search Invoices</h1>
+
+    <div class="glass-form" style="max-width:950px; margin-bottom:30px;">
+
+        <form method="GET">
+
+            <label>Invoice No:</label>
+            <input type="text" name="inv_no" placeholder="Search Invoice Number">
+
+            <label>Customer Name:</label>
+            <input type="text" name="customer" placeholder="Search Customer Name">
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label>From Date:</label>
+                    <input type="date" name="from_date">
+                </div>
+
+                <div class="form-group">
+                    <label>To Date:</label>
+                    <input type="date" name="to_date">
+                </div>
+
+            </div>
+
+            <button class="btn2" type="submit" style="margin-top:10px;">Search</button>
+
+        </form>
+    </div>
+
+    <!-- ------------------ INVOICE TABLE ------------------ -->
+
+    <div class="glass-table">
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Invoice No</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Actions</th>
+            </tr>
+
+            {% if invoices %}
+                {% for row in invoices %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>₹{{ row[16] }}</td>
+
+                    <td>
+                        <a class="btn-small"
+                           href="/invoice_pdf/{{ row[0] }}"
+                           target="_blank">PDF</a>
+
+                        <a class="btn-small delete"
+                           href="/delete_invoice/{{ row[0] }}"
+                           onclick="return confirm('Delete this invoice?')">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="6" style="color:#ccc;">No invoices found</td>
+                </tr>
+            {% endif %}
+
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

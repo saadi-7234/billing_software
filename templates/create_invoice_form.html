@@ -1,0 +1,86 @@
+<form method="POST" action="/create_invoice" id="invoiceForm">
+
+<h2>Customer Information</h2>
+
+<div class="customer-row">
+
+    <div class="customer-select">
+        <label>Select Existing Customer:</label>
+        <select id="customerSelect" onchange="fillCustomer()" class="glass-input full-input">
+            <option value="">-- Select Customer --</option>
+            {% for c in customers %}
+                <option value="{{ c }}">{{ c[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" formaction="/save_customer" class="btn-save">
+        Save Customer
+    </button>
+
+</div>
+
+<label>Customer Name:</label>
+<input type="text" name="customer_name" class="glass-input full-input" required oninput="updatePreview()">
+
+<label>Address:</label>
+<textarea name="customer_address" class="glass-input full-input" required oninput="updatePreview()"></textarea>
+
+<div class="form-row">
+    <div class="form-group">
+        <label>State:</label>
+        <input type="text" name="state" class="glass-input full-input" required oninput="updatePreview()">
+    </div>
+
+    <div class="form-group">
+        <label>State Code:</label>
+        <input type="text" name="state_code" class="glass-input full-input" required oninput="updatePreview()">
+    </div>
+</div>
+
+<label>GST No:</label>
+<input type="text" name="customer_gst" class="glass-input full-input" oninput="updatePreview()">
+
+<hr>
+
+<h2>Items</h2>
+
+<div id="itemContainer">
+
+    <div class="item-row">
+        <input type="text" name="product_name" placeholder="Product Name" required oninput="updateItems()">
+        <input type="text" name="hsn" placeholder="HSN" required oninput="updateItems()">
+        <input type="number" name="units" placeholder="Units" required oninput="updateItems()">
+        <input type="number" name="unit_price" placeholder="Unit Price" required oninput="updateItems()">
+    </div>
+
+</div>
+
+<button type="button" class="btn-save" onclick="addItem()">+ Add Item</button>
+
+<hr>
+
+<h2>Tax Details</h2>
+
+<div class="form-row">
+    <div class="form-group">
+        <label>CGST %:</label>
+        <input type="number" name="cgst_percent" value="9" class="glass-input" oninput="updateTotals()">
+    </div>
+
+    <div class="form-group">
+        <label>SGST %:</label>
+        <input type="number" name="sgst_percent" value="9" class="glass-input" oninput="updateTotals()">
+    </div>
+
+    <div class="form-group">
+        <label>IGST %:</label>
+        <input type="number" name="igst_percent" value="0" class="glass-input" oninput="updateTotals()">
+    </div>
+</div>
+
+<label>Notes:</label>
+<textarea name="notes" class="notes-box" oninput="updateNotes()">- Goods are in good condition.</textarea>
+
+<button class="btn-save" type="submit">Save Invoice</button>
+</form>

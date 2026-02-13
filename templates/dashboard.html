@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="dashboard-bg">
+
+<div class="sidebar">
+    <h2>FGA Engineering</h2>
+
+    <a href="/dashboard" class="active">Dashboard</a>
+    <a href="/create_invoice">Create Invoice</a>
+    <a href="/view_invoices">Search / View Invoices</a>
+
+    <a href="/logout" class="logout">Logout</a>
+</div>
+
+<div class="content-area">
+
+    <h1 class="dash-title">Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>Total Invoices</h2>
+            <p style="font-size:28px; margin:10px 0;">📄</p>
+            <a class="btn2" href="/view_invoices">View Invoices</a>
+        </div>
+
+        <div class="card">
+            <h2>Create New Invoice</h2>
+            <p style="font-size:28px; margin:10px 0;">➕</p>
+            <a class="btn2" href="/create_invoice">Create</a>
+        </div>
+
+        <div class="card">
+            <h2>Search Invoice</h2>
+            <p style="font-size:28px; margin:10px 0;">🔍</p>
+            <a class="btn2" href="/view_invoices">Search Now</a>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Invoice - FGA Engineering</title>
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Live Preview Script -->
+    <script src="/static/invoice.js" defer></script>
+</head>
+
+<body class="dashboard-bg">
+
+{% include "sidebar.html" %}
+
+<div class="content-area">
+
+    <h1 class="dash-title">Create Invoice</h1>
+
+    <!-- Main Container: Two Columns -->
+    <div class="invoice-flexbox">
+
+        <!-- ---------------- LEFT SIDE : INVOICE FORM ---------------- -->
+        <div class="glass-form" style="width:58%;">
+
+            <form method="POST" action="/create_invoice">
+
+                <h3>Customer Details</h3>
+
+                <!-- Select Existing Customer -->
+                <label>Select Customer:</label>
+                <select id="customerSelect" class="glass-input" onchange="fillCustomer(); updatePreview();">
+                    <option value="">-- Select Customer --</option>
+                    {% for c in customers %}
+                        <option value="{{ c }}">{{ c[1] }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Name -->
+                <label>Customer Name:</label>
+                <input type="text" name="customer_name" oninput="updatePreview()" required>
+
+                <!-- Address + State -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Address:</label>
+                        <textarea class="glass-input" name="customer_address" oninput="updatePreview()" required></textarea>
+
+                    </div>
+
+                    <div class="form-group">
+                        <label>State:</label>
+                        <input type="text" name="state" oninput="updatePreview()" required>
+                    </div>
+                </div>
+
+                <!-- State Code + GST -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>State Code:</label>
+                        <input type="text" name="state_code" oninput="updatePreview()" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>GST No:</label>
+                        <input type="text" name="customer_gst" oninput="updatePreview()">
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- ---------------- ITEMS SECTION ---------------- -->
+                <h3>Items</h3>
+
+                <div id="itemContainer">
+
+                    <div class="item-row">
+                        <input type="text" name="product_name" placeholder="Product" oninput="updatePreview()" required>
+                        <input type="text" name="hsn" placeholder="HSN" oninput="updatePreview()" required>
+                        <input type="number" name="units" placeholder="Qty" oninput="updatePreview()" required>
+                        <input type="number" name="unit_price" placeholder="Unit Price" oninput="updatePreview()" required>
+                    </div>
+
+                </div>
+
+                <button type="button" class="btn2" onclick="addItem()">+ Add Item</button>
+
+                <hr>
+
+                <!-- ---------------- TAX SECTION ---------------- -->
+                <h3>Tax Details</h3>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>CGST %:</label>
+                        <input type="number" name="cgst_percent" value="9" step="0.01" oninput="updatePreview()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>SGST %:</label>
+                        <input type="number" name="sgst_percent" value="9" step="0.01" oninput="updatePreview()">
+                    </div>
+
+                    <div class="form-group">
+                        <label>IGST %:</label>
+                        <input type="number" name="igst_percent" value="0" step="0.01" oninput="updatePreview()">
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <label>Notes:</label>
+                <textarea name="notes" class="notes-box" oninput="updatePreview()">- Goods are in good condition.
+- This is a computer-generated invoice.</textarea>
+
+                <button class="btn2" style="margin-top:20px;" type="submit">Save Invoice</button>
+
+            </form>
+        </div>
+
+        <!-- ---------------- RIGHT SIDE : LIVE PREVIEW ---------------- -->
+        <div class="preview-wrapper">
+            <div class="preview-card">
+                {% include "invoice_preview.html" %}
+            </div>
+        </div>
+
+    </div><!-- /invoice-flexbox -->
+
+</div><!-- /content-area -->
+
+</body>
+</html>
